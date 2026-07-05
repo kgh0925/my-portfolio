@@ -1,0 +1,12 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" fill="#090B11"/>
+  <rect x="64" y="64" width="832" height="412" rx="30" fill="#131722" stroke="#58E0A3" stroke-opacity=".45"/>
+  <circle cx="720" cy="154" r="86" fill="#58E0A3" fill-opacity=".16"/>
+  <circle cx="270" cy="310" r="118" fill="#7AA2FF" fill-opacity=".18"/>
+  <path d="M292 195h376v52H292zM292 274h250v24H292zM292 324h312v24H292z" fill="#F8FAFC" fill-opacity=".88"/>
+  <path d="M168 338c0-63 51-114 114-114s114 51 114 114v24H168v-24z" fill="#58E0A3"/>
+  <circle cx="238" cy="305" r="15" fill="#090B11"/>
+  <circle cx="326" cy="305" r="15" fill="#090B11"/>
+  <path d="M249 350c20 18 47 18 67 0" stroke="#090B11" stroke-width="12" stroke-linecap="round"/>
+  <text x="292" y="418" fill="#58E0A3" font-family="Arial, sans-serif" font-size="34" font-weight="800">TEAM PROJECT</text>
+</svg>

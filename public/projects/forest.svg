@@ -1,0 +1,11 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" fill="#090B11"/>
+  <rect x="58" y="58" width="844" height="424" rx="32" fill="#111827" stroke="#7AA2FF" stroke-opacity=".42"/>
+  <path d="M153 420h654L666 183 550 354 456 217 345 374 282 283 153 420z" fill="#58E0A3" fill-opacity=".22"/>
+  <path d="M686 420 578 252 474 420h212z" fill="#7AA2FF" fill-opacity=".26"/>
+  <circle cx="716" cy="150" r="64" fill="#58E0A3" fill-opacity=".9"/>
+  <rect x="164" y="132" width="250" height="42" rx="21" fill="#F8FAFC" fill-opacity=".9"/>
+  <rect x="164" y="194" width="338" height="22" rx="11" fill="#F8FAFC" fill-opacity=".45"/>
+  <rect x="164" y="236" width="288" height="22" rx="11" fill="#F8FAFC" fill-opacity=".35"/>
+  <text x="164" y="394" fill="#7AA2FF" font-family="Arial, sans-serif" font-size="34" font-weight="800">ADVENTURE LOOP</text>
+</svg>

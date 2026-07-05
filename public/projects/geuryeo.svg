@@ -1,0 +1,10 @@
+<svg width="960" height="540" viewBox="0 0 960 540" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect width="960" height="540" fill="#090B11"/>
+  <rect x="60" y="58" width="840" height="424" rx="32" fill="#131722" stroke="#58E0A3" stroke-opacity=".4"/>
+  <rect x="160" y="126" width="300" height="288" rx="24" fill="#0F172A" stroke="#7AA2FF" stroke-opacity=".6"/>
+  <rect x="500" y="126" width="300" height="288" rx="24" fill="#0F172A" stroke="#58E0A3" stroke-opacity=".6"/>
+  <path d="M226 342V226l84-52 84 52v116H226z" fill="#7AA2FF" fill-opacity=".24" stroke="#7AA2FF" stroke-width="10"/>
+  <path d="M583 348h134M583 306h134M583 264h134M583 222h134" stroke="#58E0A3" stroke-width="14" stroke-linecap="round"/>
+  <circle cx="650" cy="286" r="116" stroke="#58E0A3" stroke-opacity=".18" stroke-width="30"/>
+  <text x="160" y="456" fill="#58E0A3" font-family="Arial, sans-serif" font-size="34" font-weight="800">AI / AR HERITAGE</text>
+</svg>
