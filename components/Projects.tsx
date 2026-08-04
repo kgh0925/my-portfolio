@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { projects } from "@/data/projects";
 import SectionTitle from "./SectionTitle";
 
@@ -18,9 +18,30 @@ export default function Projects() {
   const [selected, setSelected] = useState(0);
   const [mediaIndex, setMediaIndex] = useState(0);
   const [isDetailOpen, setIsDetailOpen] = useState(false);
+  const [isLinksOpen, setIsLinksOpen] = useState(false);
   const project = projects[selected];
   const media = getProjectMedia(project);
   const currentMedia = media[Math.min(mediaIndex, media.length - 1)];
+
+  useEffect(() => {
+    if (!isDetailOpen && !isLinksOpen) {
+      return;
+    }
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        if (isLinksOpen) {
+          setIsLinksOpen(false);
+          return;
+        }
+
+        setIsDetailOpen(false);
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+    return () => document.removeEventListener("keydown", handleKeyDown);
+  }, [isDetailOpen, isLinksOpen]);
 
   return (
     <section id="projects" className="mx-auto max-w-7xl px-6 py-28">
@@ -57,14 +78,14 @@ export default function Projects() {
           ) : null}
 
           <div className="grid gap-3 p-4 sm:grid-cols-2">
-            <a
-              href={project.projectUrl}
-              target="_blank"
-              rel="noreferrer"
+            <button
+              type="button"
+              onClick={() => setIsLinksOpen(true)}
               className="rounded-md border border-[#58E0A3]/70 px-5 py-3 text-center text-sm font-black text-[#58E0A3] transition hover:bg-[#58E0A3] hover:text-[#090B11]"
+              aria-haspopup="dialog"
             >
               링크 보기
-            </a>
+            </button>
             <button
               type="button"
               onClick={() => setIsDetailOpen(true)}
@@ -112,6 +133,7 @@ export default function Projects() {
               setSelected(index);
               setMediaIndex(0);
               setIsDetailOpen(false);
+              setIsLinksOpen(false);
             }}
             className={`rounded-lg border p-4 text-left transition ${
               selected === index
@@ -182,14 +204,14 @@ export default function Projects() {
             </div>
 
             <div className="flex flex-wrap gap-3 border-t border-white/10 px-6 py-5 md:px-8">
-              <a
-                href={project.projectUrl}
-                target="_blank"
-                rel="noreferrer"
+              <button
+                type="button"
+                onClick={() => setIsLinksOpen(true)}
                 className="rounded-md border border-[#58E0A3]/70 px-5 py-3 text-sm font-black text-[#58E0A3] transition hover:bg-[#58E0A3] hover:text-[#090B11]"
+                aria-haspopup="dialog"
               >
                 링크 보기
-              </a>
+              </button>
               <button
                 type="button"
                 onClick={() => setIsDetailOpen(false)}
@@ -201,7 +223,149 @@ export default function Projects() {
           </div>
         </div>
       ) : null}
+
+      {isLinksOpen ? (
+        <div
+          className="fixed inset-0 z-[60] flex items-center justify-center bg-black/70 px-4 py-8 backdrop-blur-sm"
+          onClick={() => setIsLinksOpen(false)}
+        >
+          <div
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="project-links-title"
+            aria-describedby="project-links-description"
+            className="w-full max-w-xl overflow-hidden rounded-xl border border-white/15 bg-[#131722] shadow-2xl shadow-black/60"
+            onClick={(event) => event.stopPropagation()}
+          >
+            <div className="border-b border-white/10 px-6 py-6 md:px-8">
+              <div className="flex items-start justify-between gap-5">
+                <div>
+                  <p className="text-xs font-black tracking-[0.22em] text-[#58E0A3]">
+                    PROJECT LINKS
+                  </p>
+                  <h3
+                    id="project-links-title"
+                    className="mt-3 text-2xl font-black text-white md:text-3xl"
+                  >
+                    {project.title}
+                  </h3>
+                  <p
+                    id="project-links-description"
+                    className="mt-2 text-sm leading-6 text-gray-400"
+                  >
+                    확인할 항목을 선택하면 새 창에서 바로 열립니다.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setIsLinksOpen(false)}
+                  className="h-10 w-10 shrink-0 rounded-full border border-white/20 text-xl font-black text-gray-300 transition hover:border-[#58E0A3] hover:text-[#58E0A3]"
+                  aria-label="프로젝트 링크 팝업 닫기"
+                  autoFocus
+                >
+                  ×
+                </button>
+              </div>
+            </div>
+
+            <div className="grid gap-4 p-6 sm:grid-cols-2 md:p-8">
+              <ProjectLinkOption
+                href={project.githubUrl}
+                badge="GH"
+                title="GitHub"
+                description="소스 코드와 저장소 보기"
+                accent="green"
+              />
+              <ProjectLinkOption
+                href={project.buildUrl}
+                badge="BUILD"
+                title="빌드 파일"
+                description="실행 파일 또는 배포본 받기"
+                accent="blue"
+              />
+            </div>
+
+            <div className="flex items-center justify-between gap-4 border-t border-white/10 bg-[#0F121B] px-6 py-4 text-xs text-gray-500 md:px-8">
+              <span>링크는 프로젝트별로 연결됩니다.</span>
+              <button
+                type="button"
+                onClick={() => setIsLinksOpen(false)}
+                className="font-bold text-gray-300 transition hover:text-white"
+              >
+                닫기
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </section>
+  );
+}
+
+function ProjectLinkOption({
+  href,
+  badge,
+  title,
+  description,
+  accent,
+}: {
+  href: string;
+  badge: string;
+  title: string;
+  description: string;
+  accent: "green" | "blue";
+}) {
+  const colorClass =
+    accent === "green"
+      ? "border-[#58E0A3]/50 hover:border-[#58E0A3] hover:bg-[#58E0A3]/10"
+      : "border-[#7AA2FF]/50 hover:border-[#7AA2FF] hover:bg-[#7AA2FF]/10";
+  const badgeClass =
+    accent === "green"
+      ? "border-[#58E0A3]/40 bg-[#58E0A3]/10 text-[#58E0A3]"
+      : "border-[#7AA2FF]/40 bg-[#7AA2FF]/10 text-[#7AA2FF]";
+
+  if (!href) {
+    return (
+      <div
+        className="rounded-lg border border-white/10 bg-[#0D1018] p-5 opacity-55"
+        aria-disabled="true"
+      >
+        <div className="flex items-start justify-between gap-3">
+          <span
+            className={`flex h-11 min-w-11 items-center justify-center rounded-md border px-2 text-[10px] font-black tracking-wider ${badgeClass}`}
+          >
+            {badge}
+          </span>
+          <span className="rounded-full border border-white/10 px-2.5 py-1 text-[10px] font-bold text-gray-500">
+            준비 중
+          </span>
+        </div>
+        <p className="mt-5 font-black text-gray-300">{title}</p>
+        <p className="mt-1 text-xs leading-5 text-gray-500">{description}</p>
+      </div>
+    );
+  }
+
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noreferrer"
+      className={`group rounded-lg border bg-[#0D1018] p-5 transition ${colorClass}`}
+    >
+      <div className="flex items-start justify-between gap-3">
+        <span
+          className={`flex h-11 min-w-11 items-center justify-center rounded-md border px-2 text-[10px] font-black tracking-wider ${badgeClass}`}
+        >
+          {badge}
+        </span>
+        <span className="text-lg text-gray-500 transition group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white">
+          ↗
+        </span>
+      </div>
+      <p className="mt-5 font-black text-white">{title}</p>
+      <p className="mt-1 text-xs leading-5 text-gray-400">{description}</p>
+    </a>
   );
 }
 
