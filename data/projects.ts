@@ -1,22 +1,100 @@
-export const projects = [
+export type ProjectMedia = {
+  type: "image" | "gif" | "video" | "youtube";
+  src: string;
+  alt?: string;
+  label?: string;
+  poster?: string;
+  thumbnail?: string;
+};
+
+export type Project = {
+  slug: string;
+  title: string;
+  type: string;
+  period: string;
+  media: ProjectMedia[];
+  githubUrl: string;
+  buildUrl: string;
+  summary: string;
+  role: string;
+  tech: string[];
+  problem: string;
+  solution: string;
+  detailIntro: string;
+  detailSections: Array<{
+    title: string;
+    items: string[];
+  }>;
+};
+
+export const projects: Project[] = [
   {
     slug: "memtown",
     title: "MemTown",
     type: "Team Project( 5인 )",
     period: "26.06 ~ 26.08",
-    image: "/projects/mememememem.svg",
+    // 멤타운 파일은 public/projects/media/memtown 폴더에 넣고
+    // 아래 배열에 image, gif, video, youtube 형식으로 계속 추가하면 됩니다.
+    media: [
+      {
+        type: "image",
+        src: "/projects/mememememem.svg",
+        alt: "멤타운 대표 이미지",
+        label: "대표 이미지",
+      },
+      // {
+      //   type: "image",
+      //   src: "/projects/media/memtown/gameplay.png",
+      //   alt: "멤타운 플레이 이미지",
+      //   label: "Gameplay",
+      // },
+      // {
+      //   type: "gif",
+      //   src: "/projects/media/memtown/battle.gif",
+      //   alt: "멤타운 전투 장면",
+      //   label: "Battle",
+      // },
+      // {
+      //   type: "youtube",
+      //   src: "https://youtu.be/aloZsA15hAE",
+      //   label: "YouTube Demo",
+      // },
+      // {
+      //   type: "youtube",
+      //   src: "https://youtu.be/CNlju94J9qw",
+      //   label: "YouTube Demo",
+      // },
+    ],
     githubUrl: "https://github.com/doyeon-SM/Mememememem",
-    buildUrl: "",
+    buildUrl: "https://drive.google.com/file/d/13rPE9M5Tt4Wc9gSoiKO9-flkJdyC3wsV/view?usp=drive_link",
     summary: "귀여운 몬스터를 수집하고 성장을 이끄는 3D 방치형 게임",
-    role: "게임 플레이 시스템, 레벨 디자인, 게임 밸런스",
+    role: "게임 플레이 시스템, 레벨 디자인, 게임 밸런스, 메인 월드",
     tech: ["Unity", "C#", "GitHub"],
-    problem: "진행중인 프로젝트입니다.",
-    solution: "진행중인 프로젝트입니다.",
-    detailIntro: "진행중인 프로젝트입니다.",
+    problem: "월드 제작 과정에서 디자인 영역으로 Terrain의 오브젝트를 다량으로 배치하니 렌더 거리를 높인 상태로 플레이 할 경우 에디터 Status에서 fps 드랍이 심한 현상이 있었습니다.",
+    solution: "일부 오브젝트가 LOD 없이 인게임에서 로드되고 있어 특정 구간에서만 렉을 발생하는 것을 확인하였습니다. 그 부분에 거리에 따라 LOD 값을 설정하며 문제를 해결하였고 다수로 배치된 오브젝트에는 Impostor 기법을 적용하여 최적화를 시도하여 성능을 일부 개선하였습니다.",
+    detailIntro: "5인으로 구성된 팀으로 개발한 프로젝트이며 GitHub를 메인으로 협업 환경을 구성하였습니다.",
     detailSections: [
       {
         title: "Gameplay Systems",
-        items: ["진행중인 프로젝트입니다."],
+        items: [
+          "낮밤 시스템",
+          "라이팅",
+          "월드 오브젝트",
+          "NavMesh",
+          "Tool Drop System",
+          "Loading",
+          "웨이포인트(텔레포트 지역)",
+          "월드 청크 시스템",
+          "최적화",
+        ],
+      },
+      {
+        title: "UI / UX",
+        items: ["환경설정 UI", "지도 UI", "UI Manager", "Title"],
+      },
+      {
+        title: "Level & Flow Design",
+        items: ["맵 디자인", "구역별 콘텐츠 배치"],
       },
     ],
   },
@@ -64,7 +142,7 @@ media: [
   },
 {
   type: "youtube",
-  src: "https://youtu.be/aloZsA15hAE",
+  src: "https://youtu.be/p2RO-E5CQq4",
   label: "YouTube Demo",
 }
 ],
@@ -189,5 +267,3 @@ media: [
     ],
   },
 ];
-
-export type Project = (typeof projects)[number];

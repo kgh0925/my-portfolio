@@ -2,17 +2,8 @@
 
 import Image from "next/image";
 import { useEffect, useState } from "react";
-import { projects } from "@/data/projects";
+import { projects, type ProjectMedia } from "@/data/projects";
 import SectionTitle from "./SectionTitle";
-
-type ProjectMedia = {
-  type: "image" | "gif" | "video" | "youtube";
-  src: string;
-  alt?: string;
-  label?: string;
-  poster?: string;
-  thumbnail?: string;
-};
 
 export default function Projects() {
   const [selected, setSelected] = useState(0);
@@ -20,7 +11,7 @@ export default function Projects() {
   const [isDetailOpen, setIsDetailOpen] = useState(false);
   const [isLinksOpen, setIsLinksOpen] = useState(false);
   const project = projects[selected];
-  const media = getProjectMedia(project);
+  const media = project.media;
   const currentMedia = media[Math.min(mediaIndex, media.length - 1)];
 
   useEffect(() => {
@@ -367,24 +358,6 @@ function ProjectLinkOption({
       <p className="mt-1 text-xs leading-5 text-gray-400">{description}</p>
     </a>
   );
-}
-
-function getProjectMedia(project: (typeof projects)[number]): ProjectMedia[] {
-  const media = "media" in project ? project.media : undefined;
-  const image = typeof project.image === "string" ? project.image : "";
-
-  if (Array.isArray(media) && media.length > 0) {
-    return media as ProjectMedia[];
-  }
-
-  return [
-    {
-      type: "image",
-      src: image,
-      alt: project.title,
-      label: "대표 이미지",
-    },
-  ];
 }
 
 function ProjectMediaViewer({
