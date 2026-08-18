@@ -370,8 +370,12 @@ function ProjectMediaViewer({
   if (media.type === "video") {
     return (
       <video
+        key={media.src}
         className="h-[320px] w-full bg-[#090B11] object-contain md:h-[420px]"
+        autoPlay
         controls
+        loop
+        muted
         playsInline
         preload="metadata"
         poster={media.poster}

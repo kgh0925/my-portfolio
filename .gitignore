@@ -31,6 +31,9 @@ yarn-error.log*
 .pnpm-debug.log*
 /dev-server*.log
 
+# original media sources (optimized MP4 versions are committed)
+/public/projects/media/memtown/*.gif
+
 # env files (can opt-in for committing if needed)
 .env*
 
