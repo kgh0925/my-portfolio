@@ -103,7 +103,7 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: "https://github.com/doyeon-SM/Mememememem",
-    buildUrl: "https://drive.google.com/file/d/13rPE9M5Tt4Wc9gSoiKO9-flkJdyC3wsV/view?usp=drive_link",
+    buildUrl: "https://drive.google.com/drive/u/0/home",
     summary: "귀여운 몬스터를 수집하고 성장을 이끄는 3D 방치형 게임",
     role: "게임 플레이 시스템, 레벨 디자인, 게임 밸런스, 메인 월드",
     tech: ["Unity", "C#", "GitHub"],
@@ -184,7 +184,7 @@ media: [
 }
 ],
     githubUrl: "https://github.com/kgh0925/forest-hides-the-door",
-    buildUrl: "",
+    buildUrl: "https://drive.google.com/file/d/13rPE9M5Tt4Wc9gSoiKO9-flkJdyC3wsV/view?usp=drive_link",
     summary: "탐사, 요리, 전투, 생존 시스템을 중심으로 구성한 3D 어드벤처 게임",
     role: "게임 플레이 시스템, 레벨 디자인, UI, 최적화",
     tech: ["Unity", "C#", "GitHub", "Unity Version Control"],
