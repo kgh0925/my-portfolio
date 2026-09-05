@@ -103,7 +103,7 @@ export const projects: Project[] = [
       },
     ],
     githubUrl: "https://github.com/doyeon-SM/Mememememem",
-    buildUrl: "https://drive.google.com/drive/u/0/home",
+    buildUrl: "https://drive.google.com/file/d/1piDPkQBab7RpZ13Q-NRUw0ELt-UoQBYd/view?usp=sharing",
     summary: "귀여운 몬스터를 수집하고 성장을 이끄는 3D 방치형 게임",
     role: "게임 플레이 시스템, 레벨 디자인, 게임 밸런스, 메인 월드",
     tech: ["Unity", "C#", "GitHub"],
